@@ -1,0 +1,43 @@
+# Configuration file for Wine Quality Classification MLOps Project
+
+# Data Configuration
+data:
+  train_size: 0.7
+  val_size: 0.15
+  test_size: 0.15
+  random_state: 42
+
+# Model Architecture
+model:
+  input_dim: 13
+  hidden_dim1: 32
+  hidden_dim2: 16
+  output_dim: 3
+  activation: "relu"
+  dropout_rate: 0.2
+
+# Training Hyperparameters
+training:
+  learning_rate: 0.001
+  batch_size: 16
+  epochs: 100
+  optimizer: "adam"
+  loss_function: "cross_entropy"
+  lr_scheduler:
+    enabled: true
+    factor: 0.5
+    patience: 5
+    min_lr: 1e-6
+
+# Early Stopping
+early_stopping:
+  enabled: true
+  patience: 10
+  min_delta: 0.001
+  mode: "min"  # "min" for loss, "max" for accuracy
+
+# Experiment Tracking
+experiment:
+  base_dir: "runs"
+  save_best_model: true
+  save_checkpoint: true
