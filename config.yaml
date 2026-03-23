@@ -1,0 +1,96 @@
+# 葡萄酒品质多分类 - MLOps 配置文件
+# 所有参数集中管理，确保实验可复现
+
+# 随机种子设置（保证可复现性）
+seed: 42
+
+# 数据划分配置
+data:
+  # 训练集、验证集、测试集划分比例
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  # 数据标准化方法: standard(标准化) 或 minmax(归一化)
+  scaler_type: "standard"
+  # 数据快照保存路径
+  snapshot_dir: "data_snapshots"
+
+# 模型架构配置
+model:
+  # 输入特征维度（葡萄酒数据集固定为13）
+  input_dim: 13
+  # 隐藏层1维度
+  hidden_dim1: 32
+  # 隐藏层2维度
+  hidden_dim2: 16
+  # 输出类别数（葡萄酒数据集固定为3）
+  output_dim: 3
+  # 激活函数: relu, leaky_relu, gelu
+  activation: "relu"
+  # Dropout比率（正则化）
+  dropout_rate: 0.2
+
+# 训练超参数
+training:
+  # 学习率
+  learning_rate: 0.001
+  # 批量大小
+  batch_size: 16
+  # 训练轮数
+  epochs: 100
+  # 优化器: adam, sgd, adamw
+  optimizer: "adam"
+  # 学习率调度器: step, exponential, plateau, cosine
+  lr_scheduler: "plateau"
+  # 学习率衰减因子
+  lr_decay_factor: 0.5
+  # 学习率调度耐心值（ plateau 模式下）
+  lr_patience: 5
+  # 权重衰减（L2正则化）
+  weight_decay: 0.0001
+
+# 早停配置
+early_stopping:
+  # 是否启用早停
+  enabled: true
+  # 耐心值：验证指标不改善的轮数
+  patience: 10
+  # 最小改善阈值
+  min_delta: 0.001
+  # 监控指标: val_loss, val_accuracy
+  monitor: "val_loss"
+  # 模式: min（越小越好）或 max（越大越好）
+  mode: "min"
+
+# 日志配置
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  # 日志格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  # 是否输出到文件
+  log_to_file: true
+  # 日志文件路径
+  log_file: "training.log"
+
+# 实验追踪与产物保存
+artifacts:
+  # 实验运行目录
+  runs_dir: "runs"
+  # 是否保存模型检查点
+  save_checkpoints: true
+  # 检查点保存频率（每N个epoch）
+  checkpoint_freq: 10
+  # 是否保存最佳模型
+  save_best_only: true
+  # 是否绘制并保存图表
+  save_plots: true
+
+# 评估配置
+evaluation:
+  # 评估指标
+  metrics: ["accuracy", "precision", "recall", "f1"]
+  # 是否生成分类报告
+  classification_report: true
+  # 是否生成混淆矩阵
+  confusion_matrix: true
