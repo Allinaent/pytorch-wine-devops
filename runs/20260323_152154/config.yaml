@@ -1,0 +1,48 @@
+artifacts:
+  checkpoint_freq: 10
+  runs_dir: runs
+  save_best_only: true
+  save_checkpoints: true
+  save_plots: true
+data:
+  scaler_type: standard
+  snapshot_dir: data_snapshots
+  test_ratio: 0.15
+  train_ratio: 0.7
+  val_ratio: 0.15
+early_stopping:
+  enabled: true
+  min_delta: 0.001
+  mode: min
+  monitor: val_loss
+  patience: 10
+evaluation:
+  classification_report: true
+  confusion_matrix: true
+  metrics:
+  - accuracy
+  - precision
+  - recall
+  - f1
+logging:
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  level: INFO
+  log_file: training.log
+  log_to_file: true
+model:
+  activation: relu
+  dropout_rate: 0.2
+  hidden_dim1: 32
+  hidden_dim2: 16
+  input_dim: 13
+  output_dim: 3
+seed: 42
+training:
+  batch_size: 16
+  epochs: 100
+  learning_rate: 0.001
+  lr_decay_factor: 0.5
+  lr_patience: 5
+  lr_scheduler: plateau
+  optimizer: adam
+  weight_decay: 0.0001
