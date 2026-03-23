@@ -1,0 +1,7 @@
+{
+  "data_hash": "8edcf3903afd97c64d51e0212eb10b213f7943da650574d1c055b836c5c35d37",
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "random_seed": 42
+}
